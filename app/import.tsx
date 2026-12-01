@@ -1,9 +1,9 @@
 import { useRouter } from "expo-router";
 import * as DocumentPicker from "expo-document-picker";
-import { File } from "expo-file-system";
 import { useState } from "react";
 import { ActivityIndicator, Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
 import { expoDb } from "../src/data/expoDb";
+import { readPickedBytes } from "../src/import/readFile";
 import { saveParsedPayslip } from "../src/import/persist";
 import { extractPdfText } from "../src/pdf";
 import { parsePayslipText, type ParsedPayslip } from "../src/parse/payslip";
@@ -36,8 +36,7 @@ export default function ImportScreen() {
       setFileName(asset.name ?? "payslip.pdf");
       setStage("reading");
 
-      const file = new File(asset.uri);
-      const bytes = new Uint8Array(await file.arrayBuffer());
+      const bytes = await readPickedBytes(asset);
       const extracted = extractPdfText(bytes);
 
       if (extracted.encrypted) {

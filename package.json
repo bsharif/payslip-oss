@@ -17,6 +17,7 @@
     "@types/node": "^26.6.11",
     "@types/pako": "^2.0.4",
     "@types/react": "~19.3.0",
+    "playwright": "^1.65.1",
     "tsx": "^4.23.15",
     "typescript": "^5.7.0",
     "vitest": "^3.0.0"

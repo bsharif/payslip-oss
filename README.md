@@ -122,6 +122,20 @@ npx expo export --platform web --output-dir web-build
 node scripts/serve-web.mjs 8080   # http://localhost:8080
 ```
 
+### Verifying the import flow in a browser
+
+```bash
+node scripts/make-sample-pdf.mjs /tmp/payslip.pdf   # synthetic Flate-compressed payslip
+```
+
+Then use the Import tab. Note that `expo-file-system`'s `File` class is
+native-only — on web it throws `this.validatePath is not a function`. The picker
+hands back a browser `File` instead, so `src/import/readFile.ts` picks the right
+reader per platform.
+
+Headless browsers auto-cancel the file dialog, so drive the flow with a headed
+browser if automating it.
+
 The headers matter: `expo-sqlite` on web runs SQLite as WASM and needs
 `SharedArrayBuffer`, which browsers only expose under cross-origin isolation
 (`Cross-Origin-Opener-Policy` + `Cross-Origin-Embedder-Policy`). `metro.config.js`
