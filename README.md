@@ -111,6 +111,25 @@ and glyphs that require a `ToUnicode` CMap.
 ## Run the app
 
 ```bash
+npm start          # expo start (native + web)
+npm run web        # browser
+```
+
+Or build a static web bundle and serve it with the required headers:
+
+```bash
+npx expo export --platform web --output-dir web-build
+node scripts/serve-web.mjs 8080   # http://localhost:8080
+```
+
+The headers matter: `expo-sqlite` on web runs SQLite as WASM and needs
+`SharedArrayBuffer`, which browsers only expose under cross-origin isolation
+(`Cross-Origin-Opener-Policy` + `Cross-Origin-Embedder-Policy`). `metro.config.js`
+also adds `wasm` to Metro's asset extensions, without which the web bundle fails
+to resolve `wa-sqlite.wasm`.
+
+
+```bash
 npm start        # expo start
 npm run ios      # or: expo start --ios
 ```

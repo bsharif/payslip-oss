@@ -7,3 +7,4 @@ coverage/
 .expo/
 .expo-export-test/
 dist/
+web-build/

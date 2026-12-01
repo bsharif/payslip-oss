@@ -1,2 +1,8 @@
 const { getDefaultConfig } = require("expo/metro-config");
-module.exports = getDefaultConfig(__dirname);
+
+const config = getDefaultConfig(__dirname);
+
+// expo-sqlite on web loads a WASM build through a worker.
+config.resolver.assetExts.push("wasm");
+
+module.exports = config;
