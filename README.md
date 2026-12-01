@@ -27,8 +27,9 @@ change.
 | Tax-year config + boundary logic | done, tested |
 | SQLite schema + repositories | done, tested |
 | Command-line estimator | done |
+| Payslip text parser (labels, amounts, sections) | done, tested |
 | App UI (Expo / React Native) | not started |
-| Payslip PDF import | not started |
+| PDF binary → text extraction | not started |
 | Job planning / LTFT modelling | not started |
 
 ## Usage
@@ -82,6 +83,36 @@ upsertLabelMapping(db, "Basic Pay", "basic_pay");   // import learns
 Design notes: money is **integer pence** everywhere; payslip headers and lines
 are written in a transaction; `label_mapping` records what a printed label
 actually meant, so a second import of the same payslip layout needs no guesses.
+
+## Payslip parsing
+
+Turns extracted payslip text into structured facts. It never guesses silently:
+
+```ts
+parsePayslipText(text);
+// {
+//   payDate: "2026-05-28",
+//   periodStart: "2026-05-01", periodEnd: "2026-05-31",
+//   grossPence: 435000, netPence: 271416,
+//   lines: [{ rawLabel: "NHS Pension", canonical: "pension",
+//             kind: "deduction", amountPence: -42630 }, ...],
+//   warnings: [], confidence: 1
+// }
+```
+
+Behaviour worth knowing:
+
+- **Money needs pennies.** Requiring two decimal places stops `Student Loan
+  Plan 2` being read as a £2 amount. This was a real bug caught by tests.
+- **Year-to-date blocks are skipped**, so YTD figures never double-count into
+  the current period.
+- **Unknown labels are dropped and counted** in `warnings`, not mapped to a
+  guess. `label_mapping` in the database is how the second import of a given
+  payroll layout stops warning.
+- **Missing gross is derived** by summing recognised earnings, and says so.
+- `confidence` is 0–1; below 0.8 the UI should ask the user to confirm numbers.
+
+Still needed: extracting text from the PDF itself (the parser takes text).
 
 ## Design decisions
 
