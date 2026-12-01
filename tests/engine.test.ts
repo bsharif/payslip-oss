@@ -6,6 +6,7 @@ import {
   calculateStudentLoan,
   calculateTakeHome,
   taxYear2025_26 as cfg,
+  configForTaxYear,
   taxYearIdFor,
 } from "../src/engine/index";
 
@@ -116,6 +117,23 @@ describe("take-home composition", () => {
   it("nets to zero when gross is zero", () => {
     const r = calculateTakeHome({ grossAnnual: 0, config: cfg });
     expect(r.net).toBe(0);
+  });
+});
+
+describe("unverified tax years", () => {
+  it("refuses to compute a year with no verified rule set", () => {
+    expect(() => configForTaxYear("2026-27")).toThrow(/No tax configuration for 2026-27/);
+  });
+
+  it("never returns last year's figures under this year's label", () => {
+    // Regression guard: a spread-copy placeholder would pass this silently.
+    let result: unknown = null;
+    try {
+      result = calculateTakeHome({ grossAnnual: 52_000, config: configForTaxYear("2026-27") });
+    } catch {
+      result = "threw";
+    }
+    expect(result).toBe("threw");
   });
 });
 

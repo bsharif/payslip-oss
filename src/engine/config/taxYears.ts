@@ -68,18 +68,17 @@ export const taxYear2025_26: TaxYearConfig = {
 };
 
 /**
- * VERIFY: 2026-27 thresholds were not confirmed at authoring time. The rates are
- * expected to be unchanged; thresholds are carried forward as a placeholder so
- * the app never silently invents a figure. Replace from HMRC before shipping.
+ * No rule set for 2026-27 yet.
+ *
+ * There deliberately is no placeholder here. A spread copy of the previous year
+ * would return plausible numbers wearing the current year's label, which is the
+ * worst possible failure for a tax calculator. `configForTaxYear` throws instead.
+ *
+ * To add it: verify every band, threshold and tier against HMRC / NHS Employers
+ * for the year, add a `TaxYearConfig`, and add tests before registering it.
  */
-export const taxYear2026_27: TaxYearConfig = {
-  ...taxYear2025_26,
-  id: "2026-27",
-};
-
 export const CONFIGS: Record<string, TaxYearConfig> = {
   "2025-26": taxYear2025_26,
-  "2026-27": taxYear2026_27,
 };
 
 /** Current tax year for a date, as an id such as "2025-26" (UK year runs 6 Apr - 5 Apr). */

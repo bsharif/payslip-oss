@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 import { parseArgs } from "node:util";
 import {
+  CONFIGS,
   calculateTakeHome,
   configForTaxYear,
   type Region,
@@ -55,7 +56,18 @@ if (!Number.isFinite(gross) || gross < 0) fail("Provide a gross annual salary in
 const region = values.region as Region;
 if (region !== "england_wales" && region !== "scotland") fail(`Unknown region: ${values.region}`);
 
-const config = configForTaxYear(values.year);
+let config;
+try {
+  config = configForTaxYear(values.year);
+} catch {
+  console.error(
+    `No verified figures for ${values.year}.\n` +
+      `Available tax years: ${Object.keys(CONFIGS).join(", ")}.\n` +
+      `A year is only added once its bands, thresholds and tiers are checked against ` +
+      `HMRC / NHS Employers.`,
+  );
+  process.exit(1);
+}
 const result = calculateTakeHome({
   grossAnnual: gross,
   region,
