@@ -162,9 +162,15 @@ Still needed: extracting text from the PDF itself (the parser takes text).
 ## Design decisions
 
 **Bands are defined on taxable income, not on allowance-inclusive thresholds.**
-HMRC publishes them that way. Expressing them as absolute gross thresholds and
-subtracting a tapered allowance from both edges double-counts the lost allowance
-at the top band; this engine avoids that.
+HMRC publishes them that way, so the code reads like the source table and is easy
+to check.
+
+This is a presentation choice, not a behavioural difference. A band list stored
+as total income and shifted by the allowance is algebraically identical: the
+allowance cancels in `(to - allowance) - (from - allowance)`. Verified numerically
+either side of the taper (£30k, £60k, £100k, £105k, £110k, £125,140, £130k, £150k,
+£250k) — all agree to the penny. An earlier version of this file claimed the
+alternative representation double-counted the taper; that was wrong.
 
 **Order of deductions matters.** The NHS pension is a net-pay arrangement, so it
 reduces taxable pay but not NIable pay. Salary sacrifice reduces both. Student
