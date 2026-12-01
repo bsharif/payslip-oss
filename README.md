@@ -25,7 +25,8 @@ change.
 | NHS pension contribution tiers | done, tested |
 | Net take-home composition | done, tested |
 | Tax-year config + boundary logic | done, tested |
-| SQLite persistence | not started |
+| SQLite schema + repositories | done, tested |
+| Command-line estimator | done |
 | App UI (Expo / React Native) | not started |
 | Payslip PDF import | not started |
 | Job planning / LTFT modelling | not started |
@@ -47,6 +48,40 @@ result.incomeTax.totalTax;     // 6,656
 result.nationalInsurance.total;// 2,994.40
 result.pension;                // 4,150 (8.3% NHS tier)
 ```
+
+## Command line
+
+```bash
+npm run estimate -- 52000 --region scotland --plan plan2
+```
+
+```
+  Gross annual            £52,000.00
+  Pension contribution        -£5,096.00
+  Income tax                  -£6,795.77
+  National insurance          -£3,050.60
+  Student loan                -£2,223.45
+  ────────────────────────────────────────
+  Net annual                  £34,834.18
+```
+
+Options: `--region`, `--plan`, `--year`, `--pension`, `--sacrifice`.
+
+## Data layer
+
+SQLite schema with repositories over a narrow `Db` interface, so the same code
+runs on `node:sqlite` in tests/CI and on `expo-sqlite` on device.
+
+```ts
+initDb(db, SCHEMA_SQL);
+createEmployer(db, "NHS Trust");
+createPayslip(db, { payDate, taxYear, grossPence, source: "pdf", lines });
+upsertLabelMapping(db, "Basic Pay", "basic_pay");   // import learns
+```
+
+Design notes: money is **integer pence** everywhere; payslip headers and lines
+are written in a transaction; `label_mapping` records what a printed label
+actually meant, so a second import of the same payslip layout needs no guesses.
 
 ## Design decisions
 
