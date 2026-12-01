@@ -101,6 +101,21 @@ uncompressed PDFs produce identical text (tested).
 Not supported, and reported rather than guessed: encrypted PDFs, Type3 fonts,
 and glyphs that require a `ToUnicode` CMap.
 
+## Design
+
+A small in-repo design system (`src/ui/theme.ts` + `src/ui/components.tsx`):
+tokens for colour, type, spacing and elevation; `Card`, `Row`, `Chip`,
+`Segmented`, `Button`, `StackedBar`, `Legend` and `MiniBar`. No UI framework and
+no icon library beyond Expo's bundled vector icons — it is a handful of
+primitives that stay consistent because they share one palette.
+
+Two details worth keeping:
+
+- The hero bar and the "where it goes" bar are the same data seen twice: one
+  trimmed, one with a legend.
+- Per-deduction bars are scaled against the **largest deduction**, not gross. A
+  9.8% pension bar drawn against 100% gross is an invisible sliver.
+
 ## Screens
 
 1. **Estimate** — salary, region, student loan plan; live breakdown and bands.
