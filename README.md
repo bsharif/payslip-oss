@@ -30,7 +30,7 @@ change.
 | Payslip text parser (labels, amounts, sections) | done, tested |
 | App UI — estimate screen (Expo SDK 58) | done, bundles |
 | App UI — payslip / expenses screens | not started |
-| PDF binary → text extraction | not started |
+| PDF binary → text extraction | done, tested |
 | Job planning / LTFT modelling | not started |
 
 ## Usage
@@ -68,6 +68,37 @@ npm run estimate -- 52000 --region scotland --plan plan2
 ```
 
 Options: `--region`, `--plan`, `--year`, `--pension`, `--sacrifice`.
+
+## Privacy
+
+Payslip data never leaves the device. This is a design constraint, not a
+setting:
+
+- the engine is arithmetic over **bundled** tax tables — no pay-scale API call
+- the parser and the PDF extractor are pure JavaScript (pako for inflation), so
+  they run inside React Native with no native module and no server
+- storage is a local SQLite file via `expo-sqlite`
+
+`tests/privacy.test.ts` **fails the build** if `src/` or `app/` ever references
+`fetch`, `XMLHttpRequest`, `WebSocket`, `sendBeacon`, `axios` or node `http`/`net`.
+Adding networking would be a deliberate, reviewable change to that test.
+
+The one deliberate exception to "no network" is nothing at all: the app currently
+makes zero requests. Tax tables ship in the binary and are updated by release.
+
+## PDF import
+
+```ts
+const { text, encrypted, warnings } = extractPdfText(bytes);
+const payslip = parsePayslipText(text);
+```
+
+Handles Flate-compressed content streams with `Tj`, `TJ`, `'`, `"`, `Td`, `TD`,
+`Tm` and `T*`, plus escaped parentheses and octal escapes. Compressed and
+uncompressed PDFs produce identical text (tested).
+
+Not supported, and reported rather than guessed: encrypted PDFs, Type3 fonts,
+and glyphs that require a `ToUnicode` CMap.
 
 ## Run the app
 
