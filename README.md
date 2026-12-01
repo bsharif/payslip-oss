@@ -29,7 +29,8 @@ change.
 | Command-line estimator | done |
 | Payslip text parser (labels, amounts, sections) | done, tested |
 | App UI — estimate screen (Expo SDK 58) | done, bundles |
-| App UI — payslip / expenses screens | not started |
+| App UI — import + payslip list screens | done, bundles |
+| App UI — expenses / job planning | not started |
 | PDF binary → text extraction | done, tested |
 | Job planning / LTFT modelling | not started |
 
@@ -99,6 +100,13 @@ uncompressed PDFs produce identical text (tested).
 
 Not supported, and reported rather than guessed: encrypted PDFs, Type3 fonts,
 and glyphs that require a `ToUnicode` CMap.
+
+## Screens
+
+1. **Estimate** — salary, region, student loan plan; live breakdown and bands.
+2. **Import** — choose a PDF, extract text on device, parse, review the numbers,
+   then save. Refuses to save if no gross pay was found.
+3. **Payslips** — stored payslips with totals, read from SQLite.
 
 ## Run the app
 
@@ -182,6 +190,26 @@ zone between £100,000 and £125,140.
 **No silent zeroes.** A missing config for a loan plan returns a zero deduction
 *with* `threshold: null`, so callers can distinguish "no loan" from "unknown
 plan". Do not render the latter as £0 without a warning.
+
+## Data verification log
+
+Checked against primary sources, not against any other app:
+
+| Figure | Source | Result |
+|---|---|---|
+| Income tax 2025-26, 2026-27 (E&W, Scotland) | gov.uk income-tax-rates, scottish-income-tax | verified |
+| NI thresholds and rates | gov.uk rates and thresholds for employers | verified |
+| Student loans (plans 1/2/4/5, postgrad) | same | verified |
+| NHS pension tiers (6 bands) | NHSBSA / NHS Employers | verified |
+| SMP, SSP | gov.uk rates and thresholds for employers | verified |
+| AfC 2026-27 (bands 2-9) | NHS Employers pay poster | verified |
+| Medical: FY1 nodal point 1 (£41,226), consultant top (£150,569) | Pay circular M&D 1/2026, BMA | verified |
+| Supplements, premias, academic rates | — | **not verified** |
+
+Three data bugs were found this way after the tests were already green: Scottish
+2025-26 bands (2024-25 values), pension tiers (an obsolete 11-band table) and
+2025-26 student loan thresholds (2024-25 values). The tests were passing because
+the expectations had been written from the same incorrect assumptions.
 
 ## Verification
 
