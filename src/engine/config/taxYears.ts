@@ -1,33 +1,42 @@
 import type { TaxYearConfig } from "../types";
 
 /**
- * Published UK figures.
+ * Verified UK figures.
  *
- * Every value here comes from HMRC / NHS Employers publications, not from any
- * third-party app. Figures marked VERIFY must be checked against the current
- * official tables before release — the engine is config-driven precisely so a
- * tax-year change is a data edit, not a code change.
+ * Every value below is taken from a primary publication, not from any third-party
+ * app. Sources are recorded per block. Figures reproduced under the Open
+ * Government Licence v3.0.
+ *
+ * Bands are expressed against TAXABLE income (after the personal allowance),
+ * which is how the statutory computation works. Do not convert them to
+ * allowance-inclusive thresholds: doing so double-counts the tapered allowance
+ * at the top band.
  */
 
-/**
- * Bands are expressed against TAXABLE income (after the personal allowance),
- * which is how HMRC publishes them. Do not convert them to allowance-inclusive
- * absolute thresholds: doing so double-counts the tapered allowance at the top
- * band.
- */
+// ---------------------------------------------------------------------------
+// 2025-26
+// Sources:
+//   gov.uk/income-tax-rates/previous-tax-years
+//   gov.uk/scottish-income-tax/2025-to-2026-tax-year
+//   gov.uk/national-insurance-rates-letters
+//   gov.uk/guidance/rates-and-thresholds-for-employers-2025-to-2026
+//   nhsbsa.nhs.uk/member-hub/cost-being-scheme (previous rates, from 1 Apr 2025)
+// ---------------------------------------------------------------------------
+
 const englandWales2025: TaxYearConfig["incomeTax"]["bands"]["england_wales"] = [
   { label: "Basic rate", from: 0, to: 37_700, rate: 0.2 },
   { label: "Higher rate", from: 37_700, to: 112_570, rate: 0.4 },
   { label: "Additional rate", from: 112_570, rate: 0.45 },
 ];
 
+/** Scottish bands are published gross; these are gross minus the £12,570 allowance. */
 const scotland2025: TaxYearConfig["incomeTax"]["bands"]["scotland"] = [
-  { label: "Starter rate", from: 0, to: 14_876, rate: 0.19 },
-  { label: "Scottish basic rate", from: 14_876, to: 26_561, rate: 0.2 },
-  { label: "Intermediate rate", from: 26_561, to: 43_662, rate: 0.21 },
-  { label: "Higher rate", from: 43_662, to: 75_000, rate: 0.42 },
-  { label: "Advanced rate", from: 75_000, to: 125_140, rate: 0.45 },
-  { label: "Top rate", from: 125_140, rate: 0.48 },
+  { label: "Starter rate", from: 0, to: 2_827, rate: 0.19 },
+  { label: "Scottish basic rate", from: 2_827, to: 14_921, rate: 0.2 },
+  { label: "Intermediate rate", from: 14_921, to: 31_092, rate: 0.21 },
+  { label: "Higher rate", from: 31_092, to: 62_430, rate: 0.42 },
+  { label: "Advanced rate", from: 62_430, to: 112_570, rate: 0.45 },
+  { label: "Top rate", from: 112_570, rate: 0.48 },
 ];
 
 export const taxYear2025_26: TaxYearConfig = {
@@ -44,42 +53,92 @@ export const taxYear2025_26: TaxYearConfig = {
     rateAbove: 0.02,
   },
   studentLoan: {
-    plan1: { threshold: 24_990, rate: 0.09 },
-    plan2: { threshold: 27_295, rate: 0.09 },
-    plan4: { threshold: 31_395, rate: 0.09 },
+    plan1: { threshold: 26_065, rate: 0.09 },
+    plan2: { threshold: 28_470, rate: 0.09 },
+    plan4: { threshold: 32_745, rate: 0.09 },
     plan5: { threshold: 25_000, rate: 0.09 },
     postgrad: { threshold: 21_000, rate: 0.06 },
   },
   pensionTiers: {
     nhs: [
-      { upTo: 32_279, rate: 0.052 },
-      { upTo: 40_268, rate: 0.065 },
-      { upTo: 50_392, rate: 0.083 },
-      { upTo: 60_148, rate: 0.098 },
-      { upTo: 71_494, rate: 0.107 },
-      { upTo: 83_272, rate: 0.116 },
-      { upTo: 97_664, rate: 0.125 },
-      { upTo: 114_620, rate: 0.135 },
-      { upTo: 137_590, rate: 0.145 },
-      { upTo: 164_514, rate: 0.155 },
-      { upTo: null, rate: 0.165 },
+      { upTo: 13_259, rate: 0.052 },
+      { upTo: 27_797, rate: 0.065 },
+      { upTo: 33_868, rate: 0.083 },
+      { upTo: 50_845, rate: 0.098 },
+      { upTo: 65_190, rate: 0.107 },
+      { upTo: null, rate: 0.125 },
     ],
   },
 };
 
-/**
- * No rule set for 2026-27 yet.
- *
- * There deliberately is no placeholder here. A spread copy of the previous year
- * would return plausible numbers wearing the current year's label, which is the
- * worst possible failure for a tax calculator. `configForTaxYear` throws instead.
- *
- * To add it: verify every band, threshold and tier against HMRC / NHS Employers
- * for the year, add a `TaxYearConfig`, and add tests before registering it.
- */
+// ---------------------------------------------------------------------------
+// 2026-27 (current year: 6 April 2026 - 5 April 2027)
+// Sources:
+//   gov.uk/income-tax-rates
+//   gov.uk/scottish-income-tax
+//   gov.uk/guidance/rates-and-thresholds-for-employers-2026-to-2027
+//     (published 30 Jan 2026, last updated 1 Dec 2026)
+//   nhsbsa.nhs.uk/member-hub/cost-being-scheme (rates from 1 Apr 2026)
+// ---------------------------------------------------------------------------
+
+const englandWales2026: TaxYearConfig["incomeTax"]["bands"]["england_wales"] = [
+  { label: "Basic rate", from: 0, to: 37_700, rate: 0.2 },
+  { label: "Higher rate", from: 37_700, to: 112_570, rate: 0.4 },
+  { label: "Additional rate", from: 112_570, rate: 0.45 },
+];
+
+const scotland2026: TaxYearConfig["incomeTax"]["bands"]["scotland"] = [
+  { label: "Starter rate", from: 0, to: 3_967, rate: 0.19 },
+  { label: "Scottish basic rate", from: 3_967, to: 16_956, rate: 0.2 },
+  { label: "Intermediate rate", from: 16_956, to: 31_092, rate: 0.21 },
+  { label: "Higher rate", from: 31_092, to: 62_430, rate: 0.42 },
+  { label: "Advanced rate", from: 62_430, to: 112_570, rate: 0.45 },
+  { label: "Top rate", from: 112_570, rate: 0.48 },
+];
+
+export const taxYear2026_27: TaxYearConfig = {
+  id: "2026-27",
+  incomeTax: {
+    personalAllowance: 12_570,
+    personalAllowanceTaperStart: 100_000,
+    bands: { england_wales: englandWales2026, scotland: scotland2026 },
+  },
+  nationalInsurance: {
+    primaryThreshold: 12_570,
+    upperEarningsLimit: 50_270,
+    rateBetween: 0.08,
+    rateAbove: 0.02,
+  },
+  studentLoan: {
+    plan1: { threshold: 26_900, rate: 0.09 },
+    plan2: { threshold: 29_385, rate: 0.09 },
+    plan4: { threshold: 33_795, rate: 0.09 },
+    plan5: { threshold: 25_000, rate: 0.09 },
+    postgrad: { threshold: 21_000, rate: 0.06 },
+  },
+  pensionTiers: {
+    nhs: [
+      { upTo: 13_259, rate: 0.052 },
+      { upTo: 28_854, rate: 0.065 },
+      { upTo: 35_155, rate: 0.083 },
+      { upTo: 52_778, rate: 0.098 },
+      { upTo: 67_668, rate: 0.107 },
+      { upTo: null, rate: 0.125 },
+    ],
+  },
+};
+
 export const CONFIGS: Record<string, TaxYearConfig> = {
   "2025-26": taxYear2025_26,
+  "2026-27": taxYear2026_27,
 };
+
+/**
+ * Pension tiers are reviewed on 1 April, tax years start on 6 April. The tier
+ * table therefore changes five days after the tax year begins, so the first five
+ * days of a tax year use the previous table. This engine applies a single table
+ * per tax year and does not model that five-day window.
+ */
 
 /** Current tax year for a date, as an id such as "2025-26" (UK year runs 6 Apr - 5 Apr). */
 export function taxYearIdFor(date: Date): string {

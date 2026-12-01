@@ -24,7 +24,7 @@ change.
 | Student loan (plans 1/2/4/5, postgrad) | done, tested |
 | NHS pension contribution tiers | done, tested |
 | Net take-home composition | done, tested |
-| Tax-year config + boundary logic | done, tested |
+| Tax-year config + boundary logic | done, tested (2025-26, 2026-27) |
 | SQLite schema + repositories | done, tested |
 | Command-line estimator | done |
 | Payslip text parser (labels, amounts, sections) | done, tested |
@@ -179,10 +179,22 @@ plan". Do not render the latter as £0 without a warning.
 
 ## Verification
 
-Figures are taken from HMRC and NHS Employers publications. `2026-27` is
-currently carried forward from `2025-26` and **must be replaced with verified
-official thresholds** before release — see the `VERIFY` marker in
-`src/engine/config/taxYears.ts`.
+Every figure is taken from a primary publication and recorded with its source in
+`src/engine/config/taxYears.ts`:
+
+- `gov.uk/income-tax-rates` and `gov.uk/scottish-income-tax`
+- `gov.uk/guidance/rates-and-thresholds-for-employers-<year>`
+- `nhsbsa.nhs.uk/member-hub/cost-being-scheme` (member contribution tiers)
+
+Figures are reproduced under the Open Government Licence v3.0.
+
+A tax year is only added to the registry once verified. There are no placeholder
+years: `configForTaxYear` throws rather than returning a previous year's numbers
+under a new label.
+
+**Known limitation:** NHS pension tiers are reviewed on 1 April while tax years
+start on 6 April, so the first five days of a tax year use the previous tier
+table. This engine applies one table per tax year.
 
 ```bash
 npm install

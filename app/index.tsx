@@ -10,10 +10,14 @@ import {
 } from "react-native";
 import {
   calculateTakeHome,
-  taxYear2025_26,
+  configForTaxYear,
   type Region,
   type StudentLoanPlan,
 } from "../src/engine/index";
+
+// Current tax year, derived from the device date. A year is only registered once
+// its figures are verified, so this cannot silently fall back to a stale table.
+const CONFIG = configForTaxYear(new Date());
 
 const gbp = (n: number, dp = 2) =>
   "£" + n.toLocaleString("en-GB", { minimumFractionDigits: dp, maximumFractionDigits: dp });
@@ -40,7 +44,7 @@ export default function EstimateScreen() {
   const gross = Number(salary.replace(/[^0-9.]/g, "")) || 0;
 
   const result = useMemo(
-    () => calculateTakeHome({ grossAnnual: gross, region, studentLoanPlan: plan, config: taxYear2025_26 }),
+    () => calculateTakeHome({ grossAnnual: gross, region, studentLoanPlan: plan, config: CONFIG }),
     [gross, region, plan],
   );
 
@@ -77,7 +81,7 @@ export default function EstimateScreen() {
       <View style={styles.card}>
         <Text style={styles.heroLabel}>Net monthly</Text>
         <Text style={styles.hero}>{gbp(result.monthlyNet)}</Text>
-        <Text style={styles.heroSub}>{gbp(result.net, 0)} a year · {taxYear2025_26.id}</Text>
+        <Text style={styles.heroSub}>{gbp(result.net, 0)} a year · {CONFIG.id}</Text>
       </View>
 
       <View style={styles.card}>
