@@ -1,5 +1,5 @@
 import { DatabaseSync } from "node:sqlite";
-import type { Db } from "./db.js";
+import type { Db } from "./db";
 
 /** Synchronous node:sqlite adapter used by tests and the CLI. */
 export function createNodeDb(path = ":memory:"): Db {

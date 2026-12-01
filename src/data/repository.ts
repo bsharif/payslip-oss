@@ -1,4 +1,4 @@
-import type { Db } from "./db.js";
+import type { Db } from "./db";
 
 export type PayslipSource = "pdf" | "manual" | "import";
 export type LineKind = "earning" | "deduction" | "employer";

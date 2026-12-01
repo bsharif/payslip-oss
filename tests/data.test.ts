@@ -1,6 +1,6 @@
 import { beforeEach, describe, expect, it } from "vitest";
-import type { Db } from "../src/data/db.js";
-import { createNodeDb } from "../src/data/nodeDb.js";
+import type { Db } from "../src/data/db";
+import { createNodeDb } from "../src/data/nodeDb";
 import {
   createEmployer,
   createExpense,
@@ -13,8 +13,8 @@ import {
   resolveLabel,
   sumDeductiblePence,
   upsertLabelMapping,
-} from "../src/data/repository.js";
-import { SCHEMA_SQL } from "../src/data/schema.js";
+} from "../src/data/repository";
+import { SCHEMA_SQL } from "../src/data/schema";
 
 let db: Db;
 

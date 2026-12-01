@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
-import { findAmounts, parseAmount } from "../src/parse/amount.js";
-import { canonicaliseLabel, isDeductionLabel } from "../src/parse/labels.js";
-import { parseDate, parsePayslipText } from "../src/parse/payslip.js";
+import { findAmounts, parseAmount } from "../src/parse/amount";
+import { canonicaliseLabel, isDeductionLabel } from "../src/parse/labels";
+import { parseDate, parsePayslipText } from "../src/parse/payslip";
 
 describe("amounts", () => {
   it("parses the shapes found on payslips", () => {

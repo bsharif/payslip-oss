@@ -5,7 +5,7 @@ import {
   configForTaxYear,
   type Region,
   type StudentLoanPlan,
-} from "../engine/index.js";
+} from "../engine/index";
 
 const gbp = (n: number) =>
   n.toLocaleString("en-GB", { style: "currency", currency: "GBP", maximumFractionDigits: 2 });

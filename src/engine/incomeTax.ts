@@ -1,4 +1,4 @@
-import type { IncomeTaxResult, Region, TaxBandResult, TaxYearConfig } from "./types.js";
+import type { IncomeTaxResult, Region, TaxBandResult, TaxYearConfig } from "./types";
 
 export interface IncomeTaxInput {
   /** Gross annual pay before deductions. */

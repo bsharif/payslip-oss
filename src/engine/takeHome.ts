@@ -1,8 +1,8 @@
-import { calculateIncomeTax } from "./incomeTax.js";
-import { calculateNationalInsurance } from "./nationalInsurance.js";
-import { calculatePensionContribution } from "./pension.js";
-import { calculateStudentLoan } from "./studentLoan.js";
-import type { TakeHomeInput, TakeHomeResult } from "./types.js";
+import { calculateIncomeTax } from "./incomeTax";
+import { calculateNationalInsurance } from "./nationalInsurance";
+import { calculatePensionContribution } from "./pension";
+import { calculateStudentLoan } from "./studentLoan";
+import type { TakeHomeInput, TakeHomeResult } from "./types";
 
 /**
  * Compose the statutory deductions.

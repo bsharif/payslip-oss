@@ -1,4 +1,4 @@
-import type { TaxYearConfig } from "../types.js";
+import type { TaxYearConfig } from "../types";
 
 /**
  * Published UK figures.

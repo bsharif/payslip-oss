@@ -1,4 +1,4 @@
-import type { StudentLoanPlan, StudentLoanResult, TaxYearConfig } from "./types.js";
+import type { StudentLoanPlan, StudentLoanResult, TaxYearConfig } from "./types";
 
 export interface StudentLoanInput {
   readonly grossAnnual: number;

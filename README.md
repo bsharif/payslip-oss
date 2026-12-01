@@ -28,7 +28,8 @@ change.
 | SQLite schema + repositories | done, tested |
 | Command-line estimator | done |
 | Payslip text parser (labels, amounts, sections) | done, tested |
-| App UI (Expo / React Native) | not started |
+| App UI — estimate screen (Expo SDK 58) | done, bundles |
+| App UI — payslip / expenses screens | not started |
 | PDF binary → text extraction | not started |
 | Job planning / LTFT modelling | not started |
 
@@ -67,6 +68,19 @@ npm run estimate -- 52000 --region scotland --plan plan2
 ```
 
 Options: `--region`, `--plan`, `--year`, `--pension`, `--sacrifice`.
+
+## Run the app
+
+```bash
+npm start        # expo start
+npm run ios      # or: expo start --ios
+```
+
+The estimate screen recalculates as you type: salary, region (England/Wales or
+Scotland), student loan plan, monthly net hero figure, deduction breakdown and
+the tax bands that produced it.
+
+Verified by `npx expo export --platform ios` (2.5 MB Hermes bundle).
 
 ## Data layer
 

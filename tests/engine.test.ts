@@ -7,7 +7,7 @@ import {
   calculateTakeHome,
   taxYear2025_26 as cfg,
   taxYearIdFor,
-} from "../src/engine/index.js";
+} from "../src/engine/index";
 
 const close = (a: number, b: number) => expect(a).toBeCloseTo(b, 2);
 

@@ -1,5 +1,5 @@
-import { findAmounts } from "./amount.js";
-import { canonicaliseLabel, isDeductionLabel, type CanonicalLabel } from "./labels.js";
+import { findAmounts } from "./amount";
+import { canonicaliseLabel, isDeductionLabel, type CanonicalLabel } from "./labels";
 
 export interface ParsedLine {
   readonly rawLabel: string;

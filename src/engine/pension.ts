@@ -1,4 +1,4 @@
-import type { TaxYearConfig } from "./types.js";
+import type { TaxYearConfig } from "./types";
 
 export interface PensionInput {
   /** Pensionable pay (usually basic pay, excluding some enhancements). */

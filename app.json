@@ -1,0 +1,15 @@
+{
+  "expo": {
+    "name": "Payslip OSS",
+    "slug": "payslip-oss",
+    "scheme": "paysliposs",
+    "version": "0.1.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "automatic",
+    "newArchEnabled": true,
+    "plugins": ["expo-router", "expo-sqlite"],
+    "ios": { "supportsTablet": true, "bundleIdentifier": "org.paysliposs.app" },
+    "android": { "package": "org.paysliposs.app" },
+    "web": { "bundler": "metro" }
+  }
+}

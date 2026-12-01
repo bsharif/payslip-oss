@@ -1,4 +1,4 @@
-import type { NationalInsuranceResult, TaxYearConfig } from "./types.js";
+import type { NationalInsuranceResult, TaxYearConfig } from "./types";
 
 export interface NationalInsuranceInput {
   readonly grossAnnual: number;
